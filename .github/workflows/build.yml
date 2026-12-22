@@ -1,0 +1,20 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build --config Release -j 3
+      - run: |
+          cd build/FooYC20_artefacts/Release
+          for b in AU/*.component VST3/*.vst3 Standalone/*.app; do
+            lipo "$b/Contents/MacOS/Foo YC20" -verify_arch arm64 x86_64
+            codesign --force --deep -s - "$b"
+          done
+          ditto -c -k . "$GITHUB_WORKSPACE/FooYC20-mac.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FooYC20-mac
+          path: FooYC20-mac.zip
