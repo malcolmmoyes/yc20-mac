@@ -3,6 +3,7 @@
 #include <cerrno>
 #include <foo-yc20.h>
 #include <yc20-precalc.h>
+#include "Editor.h"
 
 struct Spec { const char* name; float def; };
 static const Spec specs[] = {
@@ -60,7 +61,7 @@ public:
     }
     render(buf.getNumSamples());
   }
-  juce::AudioProcessorEditor* createEditor() override { return new juce::GenericAudioProcessorEditor(*this); }
+  juce::AudioProcessorEditor* createEditor() override { return new Editor(*this, params); }
   bool hasEditor() const override { return true; }
   const juce::String getName() const override { return "Foo YC20"; }
   bool acceptsMidi() const override { return true; }

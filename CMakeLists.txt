@@ -50,6 +50,10 @@ juce_add_plugin(FooYC20
   FORMATS AU VST3 Standalone
   IS_SYNTH TRUE NEEDS_MIDI_INPUT TRUE)
 set(S ${yc20_SOURCE_DIR}/src)
+file(GLOB ART ${yc20_SOURCE_DIR}/graphics/background-*.png ${yc20_SOURCE_DIR}/graphics/*_[0-3].png
+  ${yc20_SOURCE_DIR}/graphics/potentiometer.png ${yc20_SOURCE_DIR}/graphics/license.png)
+juce_add_binary_data(Art SOURCES ${ART})
+set_target_properties(Art PROPERTIES POSITION_INDEPENDENT_CODE TRUE)
 set_source_files_properties(${S}/yc20-precalc.c PROPERTIES LANGUAGE CXX)
 # The old engine code relies on headers that Apple's compiler does not include for it
 set_source_files_properties(${S}/foo-yc20.cpp ${S}/faust-dsp-plugin.cpp ${S}/yc20-precalc.c
@@ -57,4 +61,4 @@ set_source_files_properties(${S}/foo-yc20.cpp ${S}/faust-dsp-plugin.cpp ${S}/yc2
 target_sources(FooYC20 PRIVATE Plugin.cpp ${S}/foo-yc20.cpp ${S}/faust-dsp-plugin.cpp ${S}/yc20-precalc.c)
 target_include_directories(FooYC20 PRIVATE ${C} ${yc20_SOURCE_DIR}/include ${S})
 target_compile_definitions(FooYC20 PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0 __cdecl=)
-target_link_libraries(FooYC20 PRIVATE juce::juce_audio_utils)
+target_link_libraries(FooYC20 PRIVATE Art juce::juce_audio_utils)
