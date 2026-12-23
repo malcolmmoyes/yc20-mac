@@ -51,6 +51,9 @@ juce_add_plugin(FooYC20
   IS_SYNTH TRUE NEEDS_MIDI_INPUT TRUE)
 set(S ${yc20_SOURCE_DIR}/src)
 set_source_files_properties(${S}/yc20-precalc.c PROPERTIES LANGUAGE CXX)
+# The old engine code relies on headers that Apple's compiler does not include for it
+set_source_files_properties(${S}/foo-yc20.cpp ${S}/faust-dsp-plugin.cpp ${S}/yc20-precalc.c
+  PROPERTIES COMPILE_OPTIONS "-include;cstddef;-include;cstdlib;-include;cstring;-include;cmath;-include;cstdio")
 target_sources(FooYC20 PRIVATE Plugin.cpp ${S}/foo-yc20.cpp ${S}/faust-dsp-plugin.cpp ${S}/yc20-precalc.c)
 target_include_directories(FooYC20 PRIVATE ${C} ${yc20_SOURCE_DIR}/include ${S})
 target_compile_definitions(FooYC20 PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0 __cdecl=)
